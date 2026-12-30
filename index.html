@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oficina de Grados y Títulos — UAC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF3F8; --card:#FFFFFF; --ink:#0F2C49; --soft:#57708A;
+    --line:#CBDAE7; --line-soft:#E3ECF4; --azul-oscuro:#0B2740; --celeste:#00AEEF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; line-height:1.45; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 20px 60px;}
+
+  /* ---------- ENCABEZADO ---------- */
+  header.masthead{background:var(--azul-oscuro); border-bottom:3px solid var(--celeste); margin-bottom:28px;}
+  header.masthead .wrap{padding-top:28px; padding-bottom:20px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;}
+  .masthead h1{font-family:'Source Serif 4',serif; font-weight:600; font-size:1.9rem; line-height:1.18; margin:0 0 6px; color:#fff; letter-spacing:-0.01em;}
+  .masthead p{margin:0; color:#AFC6DA; font-size:0.95rem;}
+  .masthead-right{text-align:right; font-size:0.84rem; color:#AFC6DA;}
+  .masthead-right .org{font-family:'Source Serif 4',serif; font-weight:600; color:var(--celeste); font-size:1rem; margin-bottom:2px;}
+
+  /* ---------- TÍTULOS DE SECCIÓN ---------- */
+  .sec-title{font-family:'Source Serif 4',serif; font-size:1.3rem; font-weight:600; margin:0 0 4px;}
+  .sec-sub{margin:0 0 14px; font-size:0.88rem; color:var(--soft);}
+  section{margin-bottom:38px;}
+
+  /* ---------- 1. TOTALES POR TIPO ---------- */
+  .totals{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px;}
+  .tot{background:var(--card); border:1px solid var(--line); border-left:6px solid var(--c); padding:16px 18px 14px; position:relative; overflow:hidden;}
+  .tot .num{font-family:'Source Serif 4',serif; font-weight:700; font-size:3rem; line-height:1; color:var(--ink);}
+  .tot .lbl{margin-top:6px; font-size:1rem; font-weight:600; color:var(--ink);}
+  .tot .share{margin-top:2px; font-size:0.8rem; color:var(--soft);}
+  .tot .meter{position:absolute; left:0; right:0; bottom:0; height:5px; background:var(--line-soft);}
+  .tot .meter i{display:block; height:100%; width:var(--w); background:var(--c);}
+  .tot.hero{grid-column:span 2; background:var(--azul-oscuro); border-color:var(--azul-oscuro); border-left-color:var(--celeste);}
+  .tot.hero .num{font-size:4rem; color:#fff;}
+  .tot.hero .lbl{color:#fff;}
+  .tot.hero .share{color:#9FC1DB;}
+
+  /* ---------- 2. PROGRAMAS ---------- */
+  .prog-card{background:var(--card); border:1px solid var(--line); padding:18px 18px 8px;}
+  .prog-legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 14px; font-size:0.85rem; color:var(--soft);}
+  .prog-legend i{display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-1px; border-radius:2px;}
+  .prog-group{margin:16px 0 4px; padding-top:10px; border-top:2px solid var(--line); font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--soft);}
+  .prog-row{display:grid; grid-template-columns:78px 1fr; gap:14px; align-items:center; padding:12px 0; border-top:1px solid var(--line-soft);}
+  .prog-row:first-of-type{border-top:none;}
+  .prog-total{background:var(--azul-oscuro); color:#fff; border-radius:8px; text-align:center; padding:8px 0 7px;}
+  .prog-total b{display:block; font-family:'Source Serif 4',serif; font-weight:700; font-size:2rem; line-height:1;}
+  .prog-total small{display:block; margin-top:3px; font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:#9FC1DB;}
+  .prog-name{font-weight:700; font-size:0.95rem; line-height:1.25;}
+  .prog-fac{display:block; font-weight:400; font-size:0.78rem; color:var(--soft); margin-top:1px;}
+  .prog-bar{display:flex; height:22px; margin:8px 0 7px; border-radius:3px; overflow:hidden; min-width:14px;}
+  .prog-seg{display:flex; align-items:center; justify-content:center; font-size:0.74rem; font-weight:700; overflow:hidden;}
+  .prog-break{display:flex; flex-wrap:wrap; gap:3px 16px; font-size:0.82rem; color:var(--soft);}
+  .prog-break b{color:var(--ink); font-weight:700;}
+  .prog-break i{display:inline-block; width:9px; height:9px; margin-right:5px; border-radius:2px;}
+
+  footer{margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--soft); font-size:0.8rem;}
+
+  @media (max-width:560px){
+    .wrap{padding:0 14px 50px;}
+    .masthead h1{font-size:1.45rem;}
+    header.masthead .wrap{flex-direction:column; align-items:flex-start;}
+    .masthead-right{text-align:left;}
+    .tot.hero .num{font-size:3.4rem;}
+    .tot .num{font-size:2.5rem;}
+    .prog-card{padding:14px 12px 4px;}
+    .prog-row{grid-template-columns:64px 1fr; gap:11px;}
+    .prog-total b{font-size:1.65rem;}
+    .prog-name{font-size:0.9rem;}
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <h1>Oficina de Grados y Títulos</h1>
+      <p>Seguimiento de oficios remitidos a Rectoría para su aprobación por el Honorable Consejo Universitario.</p>
+    </div>
+    <div class="masthead-right">
+      <div class="org">Universidad Andina del Cusco</div>
+      <div id="fecha-rango">—</div>
+      <div id="resumen-meta"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2 class="sec-title">Totales por tipo de grado o título</h2>
+    <p class="sec-sub">Expedientes elevados para aprobación</p>
+    <div class="totals" id="totals"></div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Expedientes por programa académico</h2>
+    <p class="sec-sub">El recuadro oscuro es el total del programa; la barra y el detalle muestran cuántos son de cada tipo.</p>
+    <div class="prog-card">
+      <div class="prog-legend" id="prog-legend"></div>
+      <div id="prog-list"></div>
+    </div>
+  </section>
+
+  <footer>
+    Datos extraídos de los oficios remitidos por el Vicerrectorado Académico (VRAC) a Rectoría, para su elevación al Honorable Consejo Universitario.
+    <div style="margin-top:8px;">&copy; 2026 Todos los derechos reservados &middot; Ing. Olger Waldir Peña Palomino</div>
+  </footer>
+</div>
+
+<script>
+const DASHBOARD_DATA = {"meta": {"total_expedientes": 147, "total_oficios": 13, "fecha_min": "21 de diciembre de 2026", "fecha_max": "29 de diciembre de 2026"}, "tipos": ["Título", "Bachillerato", "Maestría", "Doctorado"], "porTipo": {"Título": 114, "Bachillerato": 22, "Maestría": 5, "Doctorado": 6}, "porFacultadTipo": {"Título": [{"facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 55}, {"facultad": "Facultad de Ciencias de la Salud", "count": 24}, {"facultad": "Facultad de Ingeniería y Arquitectura", "count": 20}, {"facultad": "Facultad de Ciencias y Humanidades", "count": 11}, {"facultad": "Facultad de Derecho y Ciencia Política", "count": 4}], "Bachillerato": [{"facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 15}, {"facultad": "Facultad de Ingeniería y Arquitectura", "count": 4}, {"facultad": "Facultad de Ciencias de la Salud", "count": 2}, {"facultad": "Facultad de Derecho y Ciencia Política", "count": 1}], "Maestría": [{"facultad": "Escuela de Posgrado", "count": 5}], "Doctorado": [{"facultad": "Escuela de Posgrado", "count": 6}]}, "porProgramaTipo": {"Título": [{"programa": "ADMINISTRACIÓN", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 18}, {"programa": "CONTABILIDAD", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 17}, {"programa": "ECONOMÍA", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 16}, {"programa": "INGENIERÍA INDUSTRIAL", "facultad": "Facultad de Ingeniería y Arquitectura", "count": 10}, {"programa": "EDUCACIÓN ESPECIALIDAD INICIAL Y PRIMARIA", "facultad": "Facultad de Ciencias y Humanidades", "count": 10}, {"programa": "OBSTETRICIA", "facultad": "Facultad de Ciencias de la Salud", "count": 8}, {"programa": "ENFERMERÍA", "facultad": "Facultad de Ciencias de la Salud", "count": 7}, {"programa": "INGENIERÍA CIVIL", "facultad": "Facultad de Ingeniería y Arquitectura", "count": 7}, {"programa": "MEDICINA HUMANA", "facultad": "Facultad de Ciencias de la Salud", "count": 6}, {"programa": "DERECHO", "facultad": "Facultad de Derecho y Ciencia Política", "count": 4}, {"programa": "ADMINISTRACIÓN DE NEGOCIOS INTERNACIONALES", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 3}, {"programa": "INGENIERÍA AMBIENTAL", "facultad": "Facultad de Ingeniería y Arquitectura", "count": 3}, {"programa": "PSICOLOGÍA", "facultad": "Facultad de Ciencias de la Salud", "count": 2}, {"programa": "FINANZAS", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 1}, {"programa": "ESTOMATOLOGÍA", "facultad": "Facultad de Ciencias de la Salud", "count": 1}, {"programa": "TURISMO", "facultad": "Facultad de Ciencias y Humanidades", "count": 1}], "Bachillerato": [{"programa": "ADMINISTRACIÓN", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 8}, {"programa": "CONTABILIDAD", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 3}, {"programa": "ECONOMÍA", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 3}, {"programa": "INGENIERÍA CIVIL", "facultad": "Facultad de Ingeniería y Arquitectura", "count": 2}, {"programa": "ESTOMATOLOGÍA", "facultad": "Facultad de Ciencias de la Salud", "count": 1}, {"programa": "PSICOLOGÍA", "facultad": "Facultad de Ciencias de la Salud", "count": 1}, {"programa": "ADMINISTRACIÓN DE NEGOCIOS INTERNACIONALES", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "count": 1}, {"programa": "DERECHO", "facultad": "Facultad de Derecho y Ciencia Política", "count": 1}, {"programa": "INGENIERÍA INDUSTRIAL", "facultad": "Facultad de Ingeniería y Arquitectura", "count": 1}, {"programa": "INGENIERÍA AMBIENTAL", "facultad": "Facultad de Ingeniería y Arquitectura", "count": 1}], "Maestría": [{"programa": "MAESTRÍA EN DOCENCIA UNIVERSITARIA", "facultad": "Escuela de Posgrado", "count": 2}, {"programa": "MAESTRÍA EN ADMINISTRACIÓN DE NEGOCIOS", "facultad": "Escuela de Posgrado", "count": 1}, {"programa": "MAESTRÍA EN CONTABILIDAD CON MENCIÓN EN AUDITORÍA Y CONTROL INTERNO", "facultad": "Escuela de Posgrado", "count": 1}, {"programa": "MAESTRÍA EN DERECHO CIVIL Y COMERCIAL", "facultad": "Escuela de Posgrado", "count": 1}], "Doctorado": [{"programa": "DOCTORADO EN MEDIO AMBIENTE Y DESARROLLO SOSTENIBLE", "facultad": "Escuela de Posgrado", "count": 4}, {"programa": "DOCTORADO EN DERECHO", "facultad": "Escuela de Posgrado", "count": 1}, {"programa": "DOCTORADO EN CIENCIAS DE LA SALUD", "facultad": "Escuela de Posgrado", "count": 1}]}, "oficiosPorTipo": {"Título": [{"oficio": "1113-2026", "fecha": "22 de diciembre de 2026", "fecha_sort": [2026, 12, 22], "facultad": "Facultad de Ciencias de la Salud", "archivo": "O-1113-26.- Rectorado.- Eleva expedientes de titulo (7) FCS[R].pdf", "count": 7}, {"oficio": "1125-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "archivo": "O-1125-26.- Rectorado.- Eleva expedientes de titulo (55) y bachillerato (14) FCEAC.pdf", "count": 55}, {"oficio": "1126-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ingeniería y Arquitectura", "archivo": "O-1126-26.- Rectorado.- Eleva expedientes de título (13) FIA-F.pdf", "count": 13}, {"oficio": "1127-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Derecho y Ciencia Política", "archivo": "O-1127-26.- Rectorado.- Eleva expedientes de titulo (4) y bachillerato (1) FDE-F.pdf", "count": 4}, {"oficio": "1131-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ciencias de la Salud", "archivo": "O-1131-26.- Rectorado.- Eleva expedientes de titulo (12) FCS[R].pdf", "count": 12}, {"oficio": "1132-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ciencias y Humanidades", "archivo": "O-1132-26.- Rectorado.- Eleva expedientes de título (9) FCCHH[R].pdf", "count": 9}, {"oficio": "1137-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ingeniería y Arquitectura", "archivo": "O-1137-26.- Rectorado.- Eleva expedientes de titulo (7) y bachillerato (4) FIA-F.pdf", "count": 7}, {"oficio": "1138-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ciencias de la Salud", "archivo": "O-1138-26.- Rectorado.- Eleva expedientes de titulo (3) FCS-F.pdf", "count": 3}, {"oficio": "1139-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ciencias y Humanidades", "archivo": "O-1139-26.- Rectorado.- Eleva expedientes de titulo (2) FCCHH[R].pdf", "count": 2}, {"oficio": "1140-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ciencias de la Salud", "archivo": "O-1140-26.- Rectorado.- Eleva expedientes de titulo (2) FCS[R].pdf", "count": 2}], "Bachillerato": [{"oficio": "1123-2026", "fecha": "23 de diciembre de 2026", "fecha_sort": [2026, 12, 23], "facultad": "Facultad de Ciencias de la Salud", "archivo": "O-1123-26.- Rectorado.- Eleva expedientes de bachillerato (2) FCS-F.pdf", "count": 2}, {"oficio": "1125-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "archivo": "O-1125-26.- Rectorado.- Eleva expedientes de titulo (55) y bachillerato (14) FCEAC.pdf", "count": 14}, {"oficio": "1127-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Derecho y Ciencia Política", "archivo": "O-1127-26.- Rectorado.- Eleva expedientes de titulo (4) y bachillerato (1) FDE-F.pdf", "count": 1}, {"oficio": "1133-2026", "fecha": "21 de diciembre de 2026", "fecha_sort": [2026, 12, 21], "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "archivo": "O-1133-26.- Rectorado.- Eleva expedientes de bachillerato (1) FCEAC[R].pdf", "count": 1}, {"oficio": "1137-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ingeniería y Arquitectura", "archivo": "O-1137-26.- Rectorado.- Eleva expedientes de titulo (7) y bachillerato (4) FIA-F.pdf", "count": 4}], "Maestría": [{"oficio": "1124-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Escuela de Posgrado", "archivo": "O-1124-26.- Rectorado.- Eleva expedientes de maestro (5) y doctorado (6) EPG.pdf", "count": 5}], "Doctorado": [{"oficio": "1124-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Escuela de Posgrado", "archivo": "O-1124-26.- Rectorado.- Eleva expedientes de maestro (5) y doctorado (6) EPG.pdf", "count": 6}]}, "oficiosTodos": [{"oficio": "1113-2026", "fecha": "22 de diciembre de 2026", "fecha_sort": [2026, 12, 22], "facultad": "Facultad de Ciencias de la Salud", "total": 7}, {"oficio": "1123-2026", "fecha": "23 de diciembre de 2026", "fecha_sort": [2026, 12, 23], "facultad": "Facultad de Ciencias de la Salud", "total": 2}, {"oficio": "1124-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Escuela de Posgrado", "total": 11}, {"oficio": "1125-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "total": 69}, {"oficio": "1126-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ingeniería y Arquitectura", "total": 13}, {"oficio": "1127-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Derecho y Ciencia Política", "total": 5}, {"oficio": "1131-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ciencias de la Salud", "total": 12}, {"oficio": "1132-2026", "fecha": "28 de diciembre de 2026", "fecha_sort": [2026, 12, 28], "facultad": "Facultad de Ciencias y Humanidades", "total": 9}, {"oficio": "1133-2026", "fecha": "21 de diciembre de 2026", "fecha_sort": [2026, 12, 21], "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "total": 1}, {"oficio": "1137-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ingeniería y Arquitectura", "total": 11}, {"oficio": "1138-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ciencias de la Salud", "total": 3}, {"oficio": "1139-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ciencias y Humanidades", "total": 2}, {"oficio": "1140-2026", "fecha": "29 de diciembre de 2026", "fecha_sort": [2026, 12, 29], "facultad": "Facultad de Ciencias de la Salud", "total": 2}], "oficiosDetalle": [{"oficio": "1113-2026", "fecha": "22 de diciembre de 2026", "facultad": "Facultad de Ciencias de la Salud", "tipos": {"Título": 7}, "total": 7, "fecha_sort": [2026, 12, 22]}, {"oficio": "1123-2026", "fecha": "23 de diciembre de 2026", "facultad": "Facultad de Ciencias de la Salud", "tipos": {"Bachillerato": 2}, "total": 2, "fecha_sort": [2026, 12, 23]}, {"oficio": "1124-2026", "fecha": "28 de diciembre de 2026", "facultad": "Escuela de Posgrado", "tipos": {"Maestría": 5, "Doctorado": 6}, "total": 11, "fecha_sort": [2026, 12, 28]}, {"oficio": "1125-2026", "fecha": "28 de diciembre de 2026", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "tipos": {"Título": 55, "Bachillerato": 14}, "total": 69, "fecha_sort": [2026, 12, 28]}, {"oficio": "1126-2026", "fecha": "28 de diciembre de 2026", "facultad": "Facultad de Ingeniería y Arquitectura", "tipos": {"Título": 13}, "total": 13, "fecha_sort": [2026, 12, 28]}, {"oficio": "1127-2026", "fecha": "28 de diciembre de 2026", "facultad": "Facultad de Derecho y Ciencia Política", "tipos": {"Título": 4, "Bachillerato": 1}, "total": 5, "fecha_sort": [2026, 12, 28]}, {"oficio": "1131-2026", "fecha": "28 de diciembre de 2026", "facultad": "Facultad de Ciencias de la Salud", "tipos": {"Título": 12}, "total": 12, "fecha_sort": [2026, 12, 28]}, {"oficio": "1132-2026", "fecha": "28 de diciembre de 2026", "facultad": "Facultad de Ciencias y Humanidades", "tipos": {"Título": 9}, "total": 9, "fecha_sort": [2026, 12, 28]}, {"oficio": "1133-2026", "fecha": "21 de diciembre de 2026", "facultad": "Facultad de Ciencias Económicas, Administrativas y Contables", "tipos": {"Bachillerato": 1}, "total": 1, "fecha_sort": [2026, 12, 21]}, {"oficio": "1137-2026", "fecha": "29 de diciembre de 2026", "facultad": "Facultad de Ingeniería y Arquitectura", "tipos": {"Título": 7, "Bachillerato": 4}, "total": 11, "fecha_sort": [2026, 12, 29]}, {"oficio": "1138-2026", "fecha": "29 de diciembre de 2026", "facultad": "Facultad de Ciencias de la Salud", "tipos": {"Título": 3}, "total": 3, "fecha_sort": [2026, 12, 29]}, {"oficio": "1139-2026", "fecha": "29 de diciembre de 2026", "facultad": "Facultad de Ciencias y Humanidades", "tipos": {"Título": 2}, "total": 2, "fecha_sort": [2026, 12, 29]}, {"oficio": "1140-2026", "fecha": "29 de diciembre de 2026", "facultad": "Facultad de Ciencias de la Salud", "tipos": {"Título": 2}, "total": 2, "fecha_sort": [2026, 12, 29]}]};
+</script>
+<script>
+const CAT_META = {
+  'Título': { color: '#194D84', short: 'Títulos' },
+  'Bachillerato': { color: '#00AEEF', short: 'Bachilleratos' },
+  'Maestría': { color: '#0B2740', short: 'Maestrías' },
+  'Doctorado': { color: '#3D6690', short: 'Doctorados' },
+  'Segunda Especialidad': { color: '#0E8C9E', short: 'Segunda Especialidad' },
+  'Certificación Intermedia': { color: '#5D7A99', short: 'Certificaciones' },
+};
+const FACULTAD_SHORT = {
+  'Facultad de Ingeniería y Arquitectura': 'Ingeniería y Arquitectura',
+  'Facultad de Ciencias Económicas, Administrativas y Contables': 'C. Económicas, Adm. y Contables',
+  'Facultad de Ciencias de la Salud': 'Ciencias de la Salud',
+  'Facultad de Derecho y Ciencia Política': 'Derecho y Ciencia Política',
+  'Facultad de Ciencias y Humanidades': 'Ciencias y Humanidades',
+  'Escuela de Posgrado': 'Escuela de Posgrado',
+};
+const fmt = n => n.toLocaleString('es-PE');
+
+function renderHeader(){
+  const m = DASHBOARD_DATA.meta;
+  document.getElementById('fecha-rango').textContent =
+    m.fecha_min === m.fecha_max ? m.fecha_min : `Del ${m.fecha_min} al ${m.fecha_max}`;
+  const facs = new Set();
+  DASHBOARD_DATA.tipos.forEach(t => (DASHBOARD_DATA.porFacultadTipo[t] || []).forEach(f => facs.add(f.facultad)));
+  document.getElementById('resumen-meta').textContent =
+    `${m.total_oficios} oficios del VRAC · ${facs.size} facultades y escuelas`;
+}
+
+function renderTotals(){
+  const d = DASHBOARD_DATA, total = d.meta.total_expedientes;
+  const cards = [`
+    <div class="tot hero" style="--c:#00AEEF">
+      <div class="num">${fmt(total)}</div>
+      <div class="lbl">Expedientes en total</div>
+      <div class="share">${d.meta.total_oficios} oficios</div>
+    </div>`];
+  d.tipos.forEach(t => {
+    const n = d.porTipo[t] || 0, pct = total ? Math.round(n / total * 100) : 0;
+    const meta = CAT_META[t];
+    cards.push(`
+      <div class="tot" style="--c:${meta.color}; --w:${pct}%">
+        <div class="num">${fmt(n)}</div>
+        <div class="lbl">${meta.short}</div>
+        <div class="share">${pct}% del total</div>
+        <div class="meter"><i></i></div>
+      </div>`);
+  });
+  document.getElementById('totals').innerHTML = cards.join('');
+}
+
+function renderPrograms(){
+  const d = DASHBOARD_DATA;
+  const ORDER = ['Bachillerato','Título','Maestría','Doctorado','Segunda Especialidad','Certificación Intermedia'];
+  const presentes = ORDER.filter(t => d.tipos.includes(t));
+  const map = {};
+  d.tipos.forEach(t => (d.porProgramaTipo[t] || []).forEach(p => {
+    const e = map[p.programa] || (map[p.programa] = { programa:p.programa, facultad:p.facultad, tipos:{}, total:0 });
+    e.tipos[t] = (e.tipos[t] || 0) + p.count;
+    e.total += p.count;
+  }));
+  const esPosgrado = r => !!(r.tipos['Maestría'] || r.tipos['Doctorado']);
+  const rango = r => r.tipos['Doctorado'] ? 2 : (r.tipos['Maestría'] ? 1 : 0);
+  const rows = Object.values(map).sort((a,b) =>
+    rango(a) - rango(b) || b.total - a.total || a.programa.localeCompare(b.programa, 'es'));
+  const max = rows.length ? Math.max(...rows.map(r => r.total)) : 1;
+  const hayPosgrado = rows.some(esPosgrado), hayPregrado = rows.some(r => !esPosgrado(r));
+
+  document.getElementById('prog-legend').innerHTML = presentes.map(t =>
+    `<span><i style="background:${CAT_META[t].color}"></i>${CAT_META[t].short}</span>`).join('');
+
+  let html = '', grupo = null;
+  rows.forEach(r => {
+    const g = esPosgrado(r) ? 'Posgrado' : 'Pregrado';
+    if (hayPosgrado && hayPregrado && g !== grupo) { html += `<div class="prog-group">${g}</div>`; }
+    grupo = g;
+    const ts = presentes.filter(t => r.tipos[t]);
+    const segs = ts.map(t => {
+      const n = r.tipos[t], c = CAT_META[t].color;
+      return `<span class="prog-seg" style="flex:${n} 1 0; background:${c}; color:#fff">${(n / max) >= 0.08 ? fmt(n) : ''}</span>`;
+    }).join('');
+    const detalle = ts.map(t =>
+      `<span><i style="background:${CAT_META[t].color}"></i><b>${fmt(r.tipos[t])}</b> ${CAT_META[t].short}</span>`).join('');
+    const w = Math.max(r.total / max * 100, 5);
+    html += `
+      <div class="prog-row">
+        <div class="prog-total"><b>${fmt(r.total)}</b><small>total</small></div>
+        <div>
+          <div class="prog-name">${r.programa}<span class="prog-fac">${FACULTAD_SHORT[r.facultad] || r.facultad}</span></div>
+          <div class="prog-bar" style="width:${w}%">${segs}</div>
+          <div class="prog-break">${detalle}</div>
+        </div>
+      </div>`;
+  });
+  document.getElementById('prog-list').innerHTML = html;
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderHeader(); renderTotals(); renderPrograms(); });
+</script>
+</body>
+</html>
